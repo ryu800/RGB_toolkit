@@ -5,11 +5,9 @@
 #importing matplotlib and defining common colours
 import matplotlib.pyplot as plt
 colours = []
-for r in range(0, 256, 51):
-    for g in range(0, 256, 51):
-        for b in range(0, 256, 51):
-            colours.append((r, g, b))
-
+colours_normalised = []
+r,g,b = [],[],[]
+    
 def add_colours(c1,c2): #adds two colours to make a new one
     r = max(0, min(c1[0] + c2[0], 255))
     g = max(0, min(c1[1] + c2[1], 255))
@@ -29,12 +27,18 @@ def colour_distance(c1,c2): # finds "distance" between colours
     d = round(((dr**2 + dg**2 + db**2))**0.5,2)
     return d
 
+for i_r in range(0, 256, 51): # goes through all r g b with a step of 51 units to plot 6 colours per legnth width height
+    for i_g in range(0, 256, 51):
+        for i_b in range(0, 256, 51):
+            r.append(i_r)
+            g.append(i_g)
+            b.append(i_b)
+            colours_normalised.append((i_r/255,i_g/255,i_b/255))
+
 fig = plt.figure()
 axes = fig.add_subplot(projection='3d')
-for c in colours:
-    r,g,b = c
-    normalised = (r/255,g/255,b/255) #because matplotlib uses 0-1 not 0-255
-    axes.scatter(r,g,b, color=normalised, s=100) # has to be color because american app = american conventions
+
+axes.scatter(r,g,b, color=colours_normalised, s=50) # has to be color because american app = american conventions
 axes.set_xlabel('Red')
 axes.set_ylabel('Green')
 axes.set_zlabel('Blue')
